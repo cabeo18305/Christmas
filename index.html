@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hộp Quà 3D</title>
+    <link rel="stylesheet" href="./style/style.css">
+  </head>
+  <body>
+    <canvas class="webgl"></canvas>
+    <script type="x-shader/x-vertex" id="vertexshaderCandle">
+      void main() {
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    </script>
+
+    <script type="x-shader/x-fragment" id="fragmentshaderCandle">
+      uniform float time; 
+      uniform float colorSpeed;
+      uniform float delay; 
+      uniform vec3 baseColor;
+      uniform vec3 finalColor;
+      varying vec2 vUv;
+
+      void main() {
+        float animatedTime = time - delay;
+        animatedTime = mod(animatedTime, colorSpeed);
+        float mixFactor = animatedTime / colorSpeed;
+        vec3 finalColor = mix(baseColor, finalColor, mixFactor);
+        gl_FragColor = vec4(finalColor, 1.0);
+      }
+    </script>
+
+    <!-- Modal hiển thị thư -->
+    <div id="letterModal" class="letter-modal">
+      <div class="letter-content">
+        <span class="close-letter" onclick="closeLetter()">&times;</span>
+        <div class="letter-paper">
+          <h2>💌 Gửi tình yêu của eim</h2>
+          <div class="letter-text">
+            <p>Gửi chị yêu của pé,</p>
+            <p>Chúc chị một mùa Giáng Sinh thật ấm áp và hạnh phúc!</p>
+            <p>Chị hãy nhớ rằng em luốn yêu thương chị ạ. Nên chị mãi ở bên em nha ạ. Mặc dù lâu lâu hơi chọc chị và làm chị bùn nhm em vẫn rất yêu chị ạ</p>
+            <p>Tuy chị muốn có thư tay nhưng chữ em xấu quá em không tự tin, nên em làm web cũng là từ tấm lòng của em và em tự tin làm được nên hơi khác tí nhm chắc vẫn ổn hehe ^^!</p>
+            <p>Mãi mãi một tình yêu với chị ạaaa.</p>
+            <p class="signature">🎁</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Hàm đóng modal thư (cần ở global scope)
+      function closeLetter() {
+        const letterModal = document.getElementById('letterModal');
+        if (letterModal) {
+          letterModal.style.display = 'none';
+        }
+      }
+    </script>
+    <script type="module" src="./style/module.js"></script>
+  </body>
+</html>
