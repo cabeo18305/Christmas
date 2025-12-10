@@ -853,7 +853,7 @@ const tabletopFrame = createTabletopFrame();
 
 // Load ảnh IMG_7224.PNG cố định vào khung sau khi khung được tạo
 // Đường dẫn tương đối từ index.html (trong Gift_3DBox-main/) đến file ở thư mục gốc
-loadImageToFrame('../IMG_9346.jpg');
+loadImageToFrame('IMG_9346.jpg');
 
 // Load ảnh vào khung để bàn (có thể dùng ảnh khác hoặc cùng ảnh)
 const loadImageToTabletopFrame = (imagePath) => {
@@ -916,7 +916,7 @@ const loadImageToTabletopFrame = (imagePath) => {
 };
 
 // Load ảnh vào khung để bàn (cùng ảnh hoặc có thể thay đổi)
-loadImageToTabletopFrame('../IMG_7224.PNG');
+loadImageToTabletopFrame('IMG_7224.PNG');
 
 // Xử lý click vào hộp quà
 const handleClick = (event) => {
